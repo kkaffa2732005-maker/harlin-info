@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harlin informatie</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@700&family=Montserrat:wght@500;600;700&family=Baloo+Bhaijaan+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm en rustig, zoals het boekje van Harlin en Muze's Kus.
+   IDEA: het boekje op je telefoon: crème papier, koraalrode handletters, getekende golflijnen.
+   PICTURE: zeven categorie-pictogrammen in eigen kleur, gelijk aan het boekje.
+   COLOUR and TYPE: crème #FBF1EB, koraal #E8403F, inkt #3A2A2A; Mali (koppen), Montserrat (tekst), Baloo Bhaijaan 2 (Arabisch).
+   LAYOUT: één kolom, max 560px, ruime kaarten, vraagbalk onderin. */
+:root{color-scheme:light;--ink:#3A2A2A;--ink2:#6B5551;--cream:#FBF1EB;--paper:#FFFAF6;--line:#EED8CE;--coral:#E8403F;--pink:#E7A9D0;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--cream)}
+body{margin:0;color:var(--ink);font:500 18px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+[lang=ar] body,:lang(ar){font-family:"Baloo Bhaijaan 2",Montserrat,sans-serif}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;background:var(--cream);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.wave{position:absolute;pointer-events:none;color:#EBCFC4}
+.stripe{height:14px;margin-top:10px;border-top:3px solid var(--pink);border-bottom:3px solid var(--pink)}
+header{display:flex;align-items:center;gap:8px;padding:10px 16px 12px;position:sticky;top:0;z-index:5;background:var(--cream)}
+.brand{flex:1;line-height:1;cursor:pointer;background:none;border:0;padding:4px 0;text-align:start;color:var(--coral);font:inherit}
+.brand b{display:block;font:700 27px Mali,cursive;letter-spacing:1px;text-transform:uppercase}
+.brand small{font-size:13px;color:var(--ink2);font-weight:600}
+.pill{min-height:44px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:0 14px;font:700 16px Montserrat,sans-serif;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink)}
+.pill .ic{width:20px;height:20px;color:var(--coral)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6595BD;outline-offset:3px}
+main{flex:1;position:relative;z-index:1}
+.pad{padding:18px 18px 28px}
+h2{font:700 30px/1.1 Mali,cursive;margin:0 0 8px;color:var(--coral);text-transform:uppercase;letter-spacing:1.5px;text-wrap:balance}
+.lead{margin:0 0 16px;color:var(--ink2);font-size:17px}
+.demo{display:flex;gap:8px;align-items:center;background:#FFF4D6;border:2px dashed #D4A52C;color:#6B4F00;padding:8px 12px;border-radius:14px;font-size:14px;font-weight:600;margin-bottom:14px}
+.note{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink2);margin:0 0 12px}
+.note .ic{width:18px;height:18px}
+.hero{padding:10px 18px 6px;text-align:center}
+.hero h2{font-size:clamp(40px,12vw,56px);margin:4px 0 6px}
+.hero .lead{max-width:420px;margin:0 auto 18px}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.tile{width:calc(33.33% - 7px);background:#fff;background:color-mix(in srgb,var(--c) 14%,#fff);border:2px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:20px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:700 13px/1.2 Montserrat,sans-serif;padding:12px 6px;text-align:center;min-height:104px}
+.tile .ic{width:38px;height:38px;color:var(--c)}
+.tile:active{transform:scale(.96)}
+.actions{padding:18px 18px 4px;display:grid;gap:12px}
+.big{display:flex;align-items:center;gap:14px;width:100%;border:2px solid var(--line);border-radius:var(--r);background:var(--paper);padding:14px;font:700 21px/1.2 Montserrat,sans-serif;cursor:pointer;text-align:start;color:var(--ink)}
+.big:active{transform:scale(.98)}
+.big .bub{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--coral)}
+.big .bub .ic{width:30px;height:30px}
+.big .go{margin-inline-start:auto;color:var(--coral)}
+[dir=rtl] .go,[dir=rtl] .flip{transform:scaleX(-1)}
+.free{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 18px 26px;color:var(--coral);font:700 20px Mali,cursive;text-transform:uppercase;letter-spacing:1px}
+.free .ic{width:24px;height:24px}
+.hello{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font:700 23px/1.3 Mali,cursive;margin:6px 0 16px;color:var(--coral)}
+.hello span:nth-child(even){color:#6595BD}
+.hello [lang=ar]{font-family:"Baloo Bhaijaan 2",sans-serif}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lang{min-height:60px;border:2px solid var(--line);background:var(--paper);border-radius:18px;font:700 20px Montserrat,sans-serif;cursor:pointer;color:var(--ink)}
+.lang[lang=ar]{font-family:"Baloo Bhaijaan 2",sans-serif}
+.lang:active{background:#fff}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{flex:none;min-height:44px;display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:0 14px 0 8px;background:var(--paper);font:700 14px Montserrat,sans-serif;cursor:pointer;color:var(--ink);white-space:nowrap}
+.fchip .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,#fff)}
+.fchip .dot .ic{width:19px;height:19px}
+.fchip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.legend{display:grid;gap:10px}
+.lg{display:flex;align-items:center;gap:14px;border-radius:18px;padding:10px 14px;font-weight:700;font-size:17px;background:#fff;background:color-mix(in srgb,var(--c) 12%,#fff);border:2px solid color-mix(in srgb,var(--c) 40%,#fff)}
+.lg .ic{width:36px;height:36px;flex:none;color:var(--c)}
+.lg small{display:block;font-weight:500;font-size:14px;color:var(--ink2)}
+.day{display:flex;align-items:center;gap:12px;margin:18px 0 10px}
+.day .num{flex:none;width:52px;height:56px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:var(--coral);color:#fff}
+.day .num b{font:700 24px Mali,cursive}
+.day .num small{font-size:11px;font-weight:700;text-transform:lowercase}
+.day .wd{font:700 20px Mali,cursive;text-transform:uppercase;letter-spacing:1px;color:var(--coral)}
+.card{display:flex;gap:12px;border:2px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:12px;background:var(--paper)}
+.card .icn{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,#fff);border:2px solid color-mix(in srgb,var(--c) 45%,#fff)}
+.card .icn .ic{width:34px;height:34px}
+.card .time{font-weight:700;font-size:14px;color:var(--ink2)}
+.card .title{font-size:19px;font-weight:700;line-height:1.2;margin:1px 0 3px}
+.card .info{font-size:15px;color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:#F4E4DC}
+.tag .ic{width:14px;height:14px}
+.tag.sign{background:var(--coral);color:#fff}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:22px;text-align:center;color:var(--ink2);font-weight:600}
+.chat{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:flex-end}
+.ava{flex:none;width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center}
+.ava .ic{width:22px;height:22px}
+.msg{max-width:85%;padding:11px 14px;border-radius:20px;font-size:18px;font-weight:500;white-space:pre-line;overflow-wrap:anywhere}
+.bot .msg{background:var(--paper);border:2px solid var(--line);border-end-start-radius:6px}
+.me{justify-content:flex-end;scroll-margin-top:96px}
+.me .msg{background:var(--coral);color:#fff;font-weight:600;border-end-end-radius:6px}
+.say{display:inline-flex;align-items:center;gap:4px;margin-top:8px;border:0;background:#F4E4DC;border-radius:999px;padding:4px 12px 4px 8px;font:700 13px Montserrat,sans-serif;cursor:pointer;color:var(--ink)}
+.say .ic{width:18px;height:18px;color:var(--coral)}
+.linkbtn{display:inline-flex;align-items:center;gap:6px;margin:8px 6px 0 0;border:2px solid var(--coral);border-radius:999px;padding:5px 12px;color:var(--coral);text-decoration:none;font-weight:700;font-size:15px;background:#fff}
+.linkbtn .ic{width:18px;height:18px}
+.msg .mini,.msg .legend{white-space:normal}
+.msg .mini{margin-top:10px}
+.msg .mini .card{padding:9px;background:#fff}
+.msg .mini .card .icn{width:42px;height:42px}
+.msg .mini .card .icn .ic{width:24px;height:24px}
+.msg .mini .card .title{font-size:16px}
+.msg .legend{margin-top:10px}
+.msg .lg{font-size:15px;padding:8px 10px}.msg .lg .ic{width:26px;height:26px}
+.row:has(.mini) .msg,.row:has(.legend) .msg{max-width:100%;flex:1}
+.chips{display:grid;gap:8px;margin:2px 0 6px 46px}
+[dir=rtl] .chips{margin:2px 46px 6px 0}
+.chip{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 12px 8px 8px;font:600 16px/1.3 Montserrat,sans-serif;cursor:pointer;text-align:start;color:var(--ink)}
+.chip .cic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,#fff)}
+.chip .cic .ic{width:22px;height:22px}
+.chip:active{background:var(--paper)}
+.ask{display:flex;gap:8px;padding:10px 14px;border-top:2px solid var(--line);position:sticky;bottom:0;background:var(--cream);z-index:2}
+.ask input{flex:1;font:500 17px Montserrat,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;min-height:48px;color:var(--ink)}
+.ask button{flex:none;width:48px;height:48px;border:0;background:var(--coral);color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.ask button .ic{width:22px;height:22px}
+footer{font-size:13px;color:var(--ink2);padding:14px 16px 20px;text-align:center;font-weight:600;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg class="wave" aria-hidden="true" width="260" height="200" viewBox="0 0 260 200" style="right:-70px;top:40px"><path d="M10 120C60 20 150 10 200 60s30 120-40 120S60 120 140 70 250 40 250 10" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+  <svg class="wave" aria-hidden="true" width="240" height="220" viewBox="0 0 240 220" style="left:-90px;bottom:120px"><path d="M230 20C160 10 90 40 100 100s100 70 80 110M20 60c40 0 80 30 60 90" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+  <div class="stripe"></div>
+  <header>
+    <button class="brand" id="homebtn" aria-label="Start"><b>Harlin</b><small><bdi dir="ltr">&amp; Muze's Kus</bdi></small></button>
+    <button class="pill" id="langbtn" aria-label="Taal / Language"></button>
+  </header>
+  <main id="main"></main>
+  <div id="askbar"></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+/* ============================================================
+   INSTELLINGEN
+   Plak hier de twee links van "Publiceren op internet" (CSV)
+   uit de Google Sheet. Laat leeg om de voorbeeldgegevens te tonen.
+   ============================================================ */
+const SHEET_ACTIVITEITEN_CSV = "";
+const SHEET_VRAGEN_CSV = "";
+
+const LANGS = [
+  {k:"nl",name:"Nederlands",tts:"nl-NL"},
+  {k:"en",name:"English",tts:"en-GB"},
+  {k:"ar",name:"العربية",tts:"ar-SA",rtl:true},
+  {k:"tr",name:"Türkçe",tts:"tr-TR"},
+  {k:"pl",name:"Polski",tts:"pl-PL"},
+  {k:"es",name:"Español",tts:"es-ES"},
+  {k:"fr",name:"Français",tts:"fr-FR"},
+  {k:"uk",name:"Українська",tts:"uk-UA"}
+];
+
+const CATS = {
+  natuur:   {c:"#6B9B62"},
+  creatief: {c:"#E8A21E"},
+  eten:     {c:"#B26120"},
+  leren:    {c:"#4F86B8"},
+  naaien:   {c:"#7F36CD"},
+  muziek:   {c:"#C9971F"},
+  dans:     {c:"#D66B55"}
+};
+const CATORDER = ["natuur","creatief","eten","leren","naaien","muziek","dans"];
+
+const CATNAME = {
+  nl:["Natuur & buiten","Creatief bezig zijn","Eten & koken","Leren & ontdekken","Naaien & handwerken","Muziek & zingen","Dans & beweging"],
+  en:["Nature & outdoors","Being creative","Food & cooking","Learning & discovering","Sewing & crafts","Music & singing","Dance & movement"],
+  ar:["الطبيعة والخارج","أنشطة إبداعية","الطعام والطبخ","التعلّم والاكتشاف","الخياطة والأشغال اليدوية","الموسيقى والغناء","الرقص والحركة"],
+  tr:["Doğa ve dışarıda","Yaratıcı etkinlikler","Yemek ve pişirme","Öğrenme ve keşif","Dikiş ve el işi","Müzik ve şarkı","Dans ve hareket"],
+  pl:["Przyroda i na zewnątrz","Twórcze zajęcia","Jedzenie i gotowanie","Nauka i odkrywanie","Szycie i robótki","Muzyka i śpiew","Taniec i ruch"],
+  es:["Naturaleza y aire libre","Actividades creativas","Comida y cocina","Aprender y descubrir","Costura y labores","Música y canto","Baile y movimiento"],
+  fr:["Nature et plein air","Activités créatives","Repas et cuisine","Apprendre et découvrir","Couture et travaux manuels","Musique et chant","Danse et mouvement"],
+  uk:["Природа й надворі","Творчі заняття","Їжа та кулінарія","Навчання та відкриття","Шиття та рукоділля","Музика та спів","Танці та рух"]
+};
+
+const UI_KEYS = ["choose","activities","ask","soon","legend","none","free","signup","hello","more","unknown","placeholder","send","listen","auto","demo","allFree","welcome","sub","all"];
+const UI = {
+  nl:["Kies je taal","Activiteiten","Stel een vraag","Wat is er binnenkort?","Wat betekenen de kleuren?","Er staan nu geen activiteiten. Vraag het aan een vrijwilliger.","Gratis","Even aanmelden bij een vrijwilliger","Hoi! Waar wil je iets over weten? Tik op een vraag.","Heb je nog een vraag?","Dat weet ik niet. Vraag het aan een vrijwilliger, die helpt je graag.","Typ je vraag","Stuur","Voorlezen","Automatisch vertaald uit het Nederlands","Voorbeeld: dit zijn nog geen echte activiteiten","Alles is gratis","Welkom!","Wat wil je doen?","Alles"],
+  en:["Choose your language","Activities","Ask a question","What's coming up?","What do the colours mean?","There are no activities right now. Ask a volunteer.","Free","Sign up with a volunteer first","Hi! What would you like to know? Tap a question.","Do you have another question?","I don't know that. Ask a volunteer, they are happy to help.","Type your question","Send","Read aloud","Automatically translated from Dutch","Example: these are not real activities yet","Everything is free","Welcome!","What would you like to do?","All"],
+  ar:["اختر لغتك","الأنشطة","اطرح سؤالاً","ما الجديد قريباً؟","ماذا تعني الألوان؟","لا توجد أنشطة الآن. اسأل أحد المتطوعين.","مجاني","سجّل أولاً عند أحد المتطوعين","مرحباً! ماذا تريد أن تعرف؟ اضغط على سؤال.","هل لديك سؤال آخر؟","لا أعرف ذلك. اسأل أحد المتطوعين، يسعده مساعدتك.","اكتب سؤالك","أرسل","اقرأ بصوت عالٍ","تمت الترجمة تلقائياً من الهولندية","مثال: هذه ليست أنشطة حقيقية بعد","كل شيء مجاني","أهلاً وسهلاً!","ماذا تريد أن تفعل؟","الكل"],
+  tr:["Dilini seç","Etkinlikler","Soru sor","Yakında ne var?","Renkler ne anlama geliyor?","Şu anda etkinlik yok. Bir gönüllüye sor.","Ücretsiz","Önce bir gönüllüye kaydol","Merhaba! Ne öğrenmek istersin? Bir soruya dokun.","Başka bir sorun var mı?","Bunu bilmiyorum. Bir gönüllüye sor, sana seve seve yardım eder.","Sorunu yaz","Gönder","Sesli oku","Hollandacadan otomatik olarak çevrildi","Örnek: bunlar henüz gerçek etkinlikler değil","Her şey ücretsiz","Hoş geldin!","Ne yapmak istersin?","Hepsi"],
+  pl:["Wybierz swój język","Zajęcia","Zadaj pytanie","Co będzie wkrótce?","Co oznaczają kolory?","Teraz nie ma żadnych zajęć. Zapytaj wolontariusza.","Za darmo","Najpierw zapisz się u wolontariusza","Cześć! Co chcesz wiedzieć? Dotknij pytania.","Masz jeszcze jakieś pytanie?","Nie wiem tego. Zapytaj wolontariusza, chętnie pomoże.","Wpisz swoje pytanie","Wyślij","Czytaj na głos","Przetłumaczone automatycznie z niderlandzkiego","Przykład: to nie są jeszcze prawdziwe zajęcia","Wszystko jest za darmo","Witaj!","Co chcesz zrobić?","Wszystko"],
+  es:["Elige tu idioma","Actividades","Haz una pregunta","¿Qué hay pronto?","¿Qué significan los colores?","Ahora no hay actividades. Pregunta a un voluntario.","Gratis","Primero apúntate con un voluntario","¡Hola! ¿Qué quieres saber? Toca una pregunta.","¿Tienes otra pregunta?","No lo sé. Pregunta a un voluntario, te ayudará con gusto.","Escribe tu pregunta","Enviar","Leer en voz alta","Traducido automáticamente del neerlandés","Ejemplo: todavía no son actividades reales","Todo es gratis","¡Bienvenido!","¿Qué quieres hacer?","Todo"],
+  fr:["Choisis ta langue","Activités","Pose une question","Qu'est-ce qui arrive bientôt ?","Que veulent dire les couleurs ?","Il n'y a pas d'activités pour le moment. Demande à un bénévole.","Gratuit","Inscris-toi d'abord auprès d'un bénévole","Bonjour ! Que veux-tu savoir ? Touche une question.","As-tu une autre question ?","Je ne sais pas. Demande à un bénévole, il t'aidera avec plaisir.","Écris ta question","Envoyer","Lire à voix haute","Traduit automatiquement du néerlandais","Exemple : ce ne sont pas encore de vraies activités","Tout est gratuit","Bienvenue !","Que veux-tu faire ?","Tout"],
+  uk:["Обери свою мову","Заходи","Постав запитання","Що буде незабаром?","Що означають кольори?","Зараз немає заходів. Запитай волонтера.","Безкоштовно","Спершу запишись у волонтера","Привіт! Що ти хочеш дізнатися? Натисни на запитання.","Маєш ще запитання?","Я цього не знаю. Запитай волонтера, він залюбки допоможе.","Напиши своє запитання","Надіслати","Прочитати вголос","Автоматично перекладено з нідерландської","Приклад: це ще не справжні заходи","Усе безкоштовно","Вітаємо!","Що ти хочеш зробити?","Усе"]
+};
+</script>
+<script src="icons.js"></script>
+<script src="voorbeeld.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

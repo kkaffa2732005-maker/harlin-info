@@ -1,0 +1,241 @@
+/* Harlin & Muze's Kus: activiteiten in kleurcodes + vragen-chat.
+   Geen naam, geen account, geen cookies, geen tracking. */
+{
+  const $ = s => document.querySelector(s);
+  const main = $("#main"), askbar = $("#askbar");
+  let lang = "nl", ACT = [], VRAGEN = [], DEMO = false, filter = "";
+  const I = (n,s) => window.icon(n,s) || "";
+
+  function store(k,v){ try{ if(v!==undefined) localStorage.setItem(k,v); return localStorage.getItem(k);}catch(e){ return null; } }
+  function t(key){ const i = UI_KEYS.indexOf(key); return (UI[lang]||UI.nl)[i] || UI.nl[i]; }
+  function catName(c){ return (CATNAME[lang]||CATNAME.nl)[CATORDER.indexOf(c)]; }
+  function field(o, base){ if((base==="titel"||base==="antwoord") && /^j/i.test(o.niet_vertalen||"")) return (o[base+"_nl"]||"").trim(); return (o[base+"_"+lang]||"").trim() || (o[base+"_nl"]||"").trim(); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  const CHIPCOL = ["#4F86B8","#B26120","#6B9B62","#D66B55","#7F36CD","#C9971F"];
+
+  /* ---------- CSV ---------- */
+  function parseCSV(text){
+    const rows=[]; let row=[], cur="", q=false;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i];
+      if(q){ if(ch=='"'){ if(text[i+1]=='"'){cur+='"';i++;} else q=false; } else cur+=ch; }
+      else if(ch=='"') q=true;
+      else if(ch==','){ row.push(cur); cur=""; }
+      else if(ch=='\n'){ row.push(cur); rows.push(row); row=[]; cur=""; }
+      else if(ch!='\r') cur+=ch;
+    }
+    if(cur.length||row.length){ row.push(cur); rows.push(row); }
+    const head=(rows.shift()||[]).map(h=>h.trim().toLowerCase());
+    return rows.filter(r=>r.some(c=>c.trim())).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]||"").trim()])));
+  }
+  async function loadCSV(url){ const r=await fetch(url,{cache:"no-store"}); if(!r.ok) throw new Error(r.status); return parseCSV(await r.text()); }
+
+  /* ---------- datum en soort ---------- */
+  function parseDate(s){
+    s=(s||"").trim(); let m;
+    if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return new Date(+m[1],+m[2]-1,+m[3]);
+    if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/)) return new Date(+m[3],+m[2]-1,+m[1]);
+    return null;
+  }
+  function parseCat(s){
+    s=(s||"").toLowerCase().trim();
+    for(const k of CATORDER) if(s.startsWith(k)) return k;
+    const OLD={kunst:"creatief",maken:"creatief",buiten:"natuur",tuin:"natuur",theater:"muziek",kinderen:"creatief"};
+    for(const k in OLD) if(s.startsWith(k)) return OLD[k];
+    const i=CATNAME.nl.findIndex(n=>n.toLowerCase()===s);
+    return i>=0 ? CATORDER[i] : "creatief";
+  }
+  function upcoming(){
+    const today=new Date(); today.setHours(0,0,0,0);
+    return ACT.map(a=>Object.assign({},a,{_d:parseDate(a.datum),_c:parseCat(a.soort)}))
+      .filter(a=>a._d && a._d>=today && (a.titel_nl||"").trim())
+      .sort((a,b)=>a._d-b._d || (a.tijd||"").localeCompare(b.tijd||""));
+  }
+  function loc(){ return lang==="ar" ? "ar-u-nu-latn" : lang; }
+  function fmt(d,o){ try{ return new Intl.DateTimeFormat(loc(),o).format(d); }catch(e){ return d.toLocaleDateString(); } }
+
+  /* ---------- bouwstenen ---------- */
+  const cv = c => `--c:${CATS[c].c}`;
+  function legendHTML(){
+    return `<div class="legend">${CATORDER.map(c=>`<div class="lg" style="${cv(c)}">${I(c)}<span>${esc(catName(c))}</span></div>`).join("")}</div>`;
+  }
+  function cardHTML(a){
+    return `<article class="card">
+      <div class="icn" style="${cv(a._c)}" role="img" aria-label="${esc(catName(a._c))}">${I(a._c)}</div>
+      <div>
+        ${a.tijd?`<div class="time"><bdi dir="ltr">${esc(a.tijd)}</bdi></div>`:""}
+        <div class="title">${esc(field(a,"titel"))}</div>
+        ${field(a,"info")?`<div class="info">${esc(field(a,"info"))}</div>`:""}
+        <div class="tags"><span class="tag">${esc(catName(a._c))}</span><span class="tag">${I("vink")}${esc(t("free"))}</span>
+        ${/^j/i.test(a.aanmelden||"")?`<span class="tag sign">${I("aanmelden")}${esc(t("signup"))}</span>`:""}</div>
+      </div></article>`;
+  }
+  function miniCards(list){ return `<div class="mini">${list.map(a=>{
+      const c=Object.assign({},a,{tijd:fmt(a._d,{weekday:"short",day:"numeric",month:"short"})+(a.tijd?" · "+a.tijd:"")});
+      return cardHTML(c);}).join("")}</div>`; }
+  function notes(){
+    let h="";
+    if(DEMO) h+=`<div class="demo">${I("vraag",20)}${esc(t("demo"))}</div>`;
+    else if(lang!=="nl") h+=`<p class="note">${I("taal")}${esc(t("auto"))}</p>`;
+    return h;
+  }
+
+  /* ---------- schermen ---------- */
+  function screenLang(next){
+    askbar.innerHTML="";
+    main.innerHTML = `<div class="pad">
+      <div class="hello">${LANGS.map(l=>`<span lang="${l.k}">${esc(UI[l.k][UI_KEYS.indexOf("welcome")])}</span>`).join("")}</div>
+      <h2>${I("taal",28)} Kies je taal</h2><p class="lead">Choose your language</p>
+      <div class="langs">${LANGS.map(l=>`<button class="lang" data-l="${l.k}" lang="${l.k}" ${l.rtl?'dir="rtl"':""}>${l.name}</button>`).join("")}</div></div>`;
+    main.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{ setLang(b.dataset.l); store("harlin_lang",b.dataset.l); go(next||"#"); });
+  }
+  function screenHome(){
+    askbar.innerHTML="";
+    main.innerHTML = `<section class="hero">
+        <h2>${esc(t("welcome"))}</h2><p class="lead">${esc(t("sub"))}</p>
+        <div class="tiles">${CATORDER.map(c=>`<button class="tile" style="${cv(c)}" data-c="${c}">${I(c)}<span>${esc(catName(c))}</span></button>`).join("")}</div>
+      </section>
+      <div class="actions">
+        ${DEMO?`<div class="demo" style="margin:0">${I("vraag",20)}${esc(t("demo"))}</div>`:""}
+        <button class="big" data-go="#activiteiten"><span class="bub">${I("kalender")}</span>${esc(t("activities"))}<span class="go">${I("stuur")}</span></button>
+        <button class="big" data-go="#chat"><span class="bub" style="background:#4F86B8">${I("chat")}</span>${esc(t("ask"))}<span class="go">${I("stuur")}</span></button>
+        <button class="big" data-go="#kleuren"><span class="bub" style="background:#6B9B62">${I("kleur")}</span>${esc(t("legend"))}<span class="go">${I("stuur")}</span></button>
+      </div>
+      <div class="free">${I("vink")}${esc(t("allFree"))}</div>`;
+    main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+    main.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{ filter=b.dataset.c; go("#activiteiten"); });
+  }
+  function screenActs(){
+    askbar.innerHTML="";
+    const all=upcoming(), list=filter?all.filter(a=>a._c===filter):all;
+    let body="", last="";
+    list.forEach(a=>{
+      const key=a._d.toDateString();
+      if(key!==last){ last=key;
+        body+=`<div class="day"><div class="num"><b>${a._d.getDate()}</b><small>${esc(fmt(a._d,{month:"short"}))}</small></div><div class="wd">${esc(fmt(a._d,{weekday:"long"}))}</div></div>`; }
+      body+=cardHTML(a);
+    });
+    main.innerHTML = `<div class="pad"><h2>${esc(t("activities"))}</h2>${notes()}
+      <div class="filters" role="toolbar">
+        <button class="fchip" data-f="" aria-pressed="${!filter}"><span class="dot" style="--c:#E8403F">${I("kalender")}</span>${esc(t("all"))}</button>
+        ${CATORDER.map(c=>`<button class="fchip" data-f="${c}" aria-pressed="${filter===c}"><span class="dot" style="${cv(c)}">${I(c)}</span>${esc(catName(c))}</button>`).join("")}
+      </div>
+      ${list.length?body:`<div class="empty">${esc(t("none"))}</div>`}</div>`;
+    main.querySelectorAll(".fchip").forEach(b=>b.onclick=()=>{ filter=b.dataset.f; screenActs(); });
+    const on=main.querySelector('.fchip[aria-pressed="true"]'); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
+  }
+  function screenLegend(){
+    askbar.innerHTML="";
+    main.innerHTML = `<div class="pad"><h2>${esc(t("legend"))}</h2>
+      <p class="lead">${esc((VRAGEN.find(v=>(v.link||"")==="#kleuren")?field(VRAGEN.find(v=>(v.link||"")==="#kleuren"),"antwoord"):""))}</p>
+      ${legendHTML()}
+      <div style="height:18px"></div>
+      <button class="big" data-go="#activiteiten"><span class="bub">${I("kalender")}</span>${esc(t("activities"))}<span class="go">${I("stuur")}</span></button></div>`;
+    main.querySelector("[data-go]").onclick=()=>go("#activiteiten");
+  }
+
+  /* ---------- chat ---------- */
+  let chatEl;
+  function speak(text){
+    try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);
+      u.lang=(LANGS.find(l=>l.k===lang)||{}).tts||"nl-NL"; u.rate=.9; speechSynthesis.speak(u); }catch(e){}
+  }
+  function bot(text, extra, noSay){
+    const r=document.createElement("div"); r.className="row bot";
+    r.innerHTML=`<div class="ava">${I("chat")}</div><div class="msg">${esc(text)}${extra||""}${noSay?"":`<br><button class="say">${I("luister")}${esc(t("listen"))}</button>`}</div>`;
+    const s=r.querySelector(".say"); if(s) s.onclick=()=>speak(text);
+    chatEl.appendChild(r); return r;
+  }
+  let lastMe=null;
+  function me(text){ const r=document.createElement("div"); lastMe=r; r.className="row me"; r.innerHTML=`<div class="msg"></div>`; r.firstChild.textContent=text; chatEl.appendChild(r); }
+  function chipIcon(v){ const n=(v.icoon||"").trim(); return I(n) || esc(n||"?"); }
+  function chips(){
+    const wrap=document.createElement("div"); wrap.className="chips";
+    const items=[{ic:I("kalender"),txt:t("soon"),act:"soon",col:"#E8403F"}]
+      .concat(VRAGEN.map((v,i)=>({ic:chipIcon(v),txt:field(v,"vraag"),act:i,col:CHIPCOL[i%CHIPCOL.length]})));
+    wrap.innerHTML=items.map((it,i)=>`<button class="chip" data-i="${i}"><span class="cic" style="--c:${it.col}">${it.ic}</span>${esc(it.txt)}</button>`).join("");
+    wrap.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ const it=items[+b.dataset.i]; wrap.remove(); me(it.txt); answer(it.act); });
+    chatEl.appendChild(wrap); scrollDown();
+  }
+  function scrollDown(){ setTimeout(()=>{ if(lastMe) lastMe.scrollIntoView({block:"start",behavior:"smooth"}); },60); }
+  function answer(act){
+    if(act==="soon"){
+      const list=upcoming().slice(0,4);
+      if(!list.length) bot(t("none")); else bot(t("soon"), miniCards(list), true);
+    } else if(act===null){ bot(t("unknown")); }
+    else {
+      const v=VRAGEN[act], link=(v.link||"").trim(); let extra="";
+      if(link==="#kleuren") extra=legendHTML();
+      else if(/^(https?:|tel:|mailto:)/.test(link)){
+        const lbl = link.startsWith("tel:") ? link.slice(4).replace(/^\+31/,"0").replace(/^(06)(\d{8})$/,"$1 $2") : link.includes("maps") ? "Google Maps" : link.replace(/^https?:\/\//,"").split("/")[0];
+        extra=`<br><a class="linkbtn" href="${esc(link)}" target="_blank" rel="noopener">${chipIcon(v)}<bdi dir="ltr">${esc(lbl)}</bdi></a>`;
+      }
+      bot(field(v,"antwoord"), extra);
+    }
+    setTimeout(()=>{ bot(t("more"),"",true); chips(); }, 250);
+  }
+  function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\p{L}\p{N}\s]/gu," "); }
+  const STOP=new Set(("wat is er een de het ik je jij mijn kan mag moet hoe wie wel niet dat dit deze die en of om te van voor op in aan met naar ook nog dan zijn jullie u hier "+
+    "what is the a an i my can do does how who it this that and or to of for in on at is are you your there "+
+    "est ce que qui les des une un le la je tu mon ma est-ce c "+
+    "que el la los las un una es de en mi puedo como hay "+
+    "ne mi bir bu ve ile ben "+
+    "co to jest czy jak i w na mój moja "+
+    "що це як чи я мій моя і в на "+
+    "ما هل في من على أنا هذا").split(/\s+/));
+  function match(text){
+    const words=norm(text).split(/\s+/).filter(w=>w.length>=2 && !STOP.has(w));
+    if(!words.length) return null;
+    const soonWords=norm(t("soon")+" "+t("activities")+" activiteit activiteiten binnenkort week vandaag morgen agenda programma activity activities week today").split(/\s+/).filter(w=>w.length>=4 && !STOP.has(w));
+    const hit=(w,hay)=>hay.some(h=>h.startsWith(w)||(w.length>=4&&w.startsWith(h)&&h.length>=4));
+    const toks=s=>norm(s).split(/\s+/).filter(w=>w.length>=2 && !STOP.has(w));
+    let best=null, bs=0;
+    VRAGEN.forEach((v,i)=>{
+      const q=toks([field(v,"vraag"),v.vraag_nl,v.trefwoorden_nl].join(" ")), an=toks(field(v,"antwoord"));
+      let s=0; words.forEach(w=>{ if(hit(w,q)) s+=1; else if(hit(w,an)) s+=.5; });
+      if(s>bs){bs=s;best=i;}
+    });
+    const soon=words.filter(w=>hit(w,soonWords)).length;
+    if(soon>0 && soon>=bs) return "soon";
+    return bs>0?best:null;
+  }
+  function screenChat(){
+    main.innerHTML=`<div class="pad"><h2>${esc(t("ask"))}</h2>${notes()}<div class="chat" id="chat"></div></div>`;
+    chatEl=$("#chat"); lastMe=null;
+    askbar.innerHTML=`<form class="ask" id="askform"><input id="askin" autocomplete="off" placeholder="${esc(t("placeholder"))}" aria-label="${esc(t("placeholder"))}"><button aria-label="${esc(t("send"))}"><span class="flip">${I("stuur")}</span></button></form>`;
+    $("#askform").onsubmit=e=>{ e.preventDefault(); const v=$("#askin").value.trim(); if(!v) return;
+      $("#askin").value=""; chatEl.querySelectorAll(".chips").forEach(c=>c.remove()); me(v); answer(match(v)); };
+    bot(t("hello"),"",true); chips();
+  }
+
+  /* ---------- taal en routes ---------- */
+  function setLang(k){
+    lang=LANGS.some(l=>l.k===k)?k:"nl";
+    const L=LANGS.find(l=>l.k===lang);
+    document.documentElement.lang=lang; document.documentElement.dir=L.rtl?"rtl":"ltr";
+    $("#langbtn").innerHTML=I("taal")+lang.toUpperCase();
+  }
+  function go(hash){ if(!hash||hash==="#") hash="#start"; if(location.hash===hash) route(); else location.hash=hash; }
+  function route(){
+    const h=location.hash;
+    window.scrollTo(0,0);
+    if(h==="#activiteiten") screenActs();
+    else if(h==="#chat") screenChat();
+    else if(h==="#kleuren") screenLegend();
+    else screenHome();
+  }
+  $("#langbtn").onclick=()=>screenLang(location.hash||"#");
+  $("#homebtn").onclick=()=>{ filter=""; go("#start"); };
+  window.addEventListener("hashchange",route);
+
+  (async function start(){
+    try{
+      if(!SHEET_ACTIVITEITEN_CSV || !SHEET_VRAGEN_CSV) throw 0;
+      [ACT,VRAGEN]=await Promise.all([loadCSV(SHEET_ACTIVITEITEN_CSV),loadCSV(SHEET_VRAGEN_CSV)]);
+      VRAGEN=VRAGEN.filter(v=>(v.vraag_nl||"").trim());
+    }catch(e){ ACT=window.VOORBEELD_ACTIVITEITEN||[]; VRAGEN=window.VOORBEELD_VRAGEN||[]; DEMO=true; }
+    $("#foot").textContent="Stichting Harlin · Ketelstraat 23, Den Haag";
+    const chosen=new URLSearchParams(location.search).get("lang")||store("harlin_lang");
+    if(chosen){ setLang(chosen); route(); } else { setLang("nl"); screenLang(location.hash||"#"); }
+  })();
+}
