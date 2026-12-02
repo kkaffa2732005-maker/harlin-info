@@ -82,7 +82,7 @@
 
   /* ---------- schermen ---------- */
   function screenLang(next){
-    askbar.innerHTML="";
+    askbar.innerHTML=""; $("#nav").hidden=true;
     main.innerHTML = `<div class="pad">
       <div class="hello">${LANGS.map(l=>`<span lang="${l.k}">${esc(UI[l.k][UI_KEYS.indexOf("welcome")])}</span>`).join("")}</div>
       <h2>${I("taal",28)} Kies je taal</h2><p class="lead">Choose your language</p>
@@ -120,6 +120,7 @@
         <button class="fchip" data-f="" aria-pressed="${!filter}"><span class="dot" style="--c:#E8403F">${I("kalender")}</span>${esc(t("all"))}</button>
         ${CATORDER.map(c=>`<button class="fchip" data-f="${c}" aria-pressed="${filter===c}"><span class="dot" style="${cv(c)}">${I(c)}</span>${esc(catName(c))}</button>`).join("")}
       </div>
+      ${filter?`<button class="fchip clear" data-f=""><span class="dot" style="--c:#E8403F"><span class="flip">${I("terug")}</span></span>${esc(({nl:"Alle activiteiten",en:"All activities",ar:"كل الأنشطة",tr:"Tüm etkinlikler",pl:"Wszystkie zajęcia",es:"Todas las actividades",fr:"Toutes les activités",uk:"Усі заходи"})[lang]||"Alle activiteiten")}</button>`:""}
       ${list.length?body:`<div class="empty">${esc(t("none"))}</div>`}</div>`;
     main.querySelectorAll(".fchip").forEach(b=>b.onclick=()=>{ filter=b.dataset.f; screenActs(); });
     const on=main.querySelector('.fchip[aria-pressed="true"]'); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
@@ -215,10 +216,18 @@
     document.documentElement.lang=lang; document.documentElement.dir=L.rtl?"rtl":"ltr";
     $("#langbtn").innerHTML=I("taal")+lang.toUpperCase();
   }
+  const NAV={nl:["Start","Activiteiten","Vragen","Kleuren"],en:["Home","Activities","Questions","Colours"],ar:["الرئيسية","الأنشطة","الأسئلة","الألوان"],tr:["Ana sayfa","Etkinlikler","Sorular","Renkler"],pl:["Start","Zajęcia","Pytania","Kolory"],es:["Inicio","Actividades","Preguntas","Colores"],fr:["Accueil","Activités","Questions","Couleurs"],uk:["Головна","Заходи","Питання","Кольори"]};
+  function renderNav(cur){
+    const n=$("#nav"), L=NAV[lang]||NAV.nl, items=[["#start","huis"],["#activiteiten","kalender"],["#chat","chat"],["#kleuren","kleur"]];
+    n.hidden=false;
+    n.innerHTML=items.map(([h,ic],i)=>`<button class="nv" data-go="${h}" ${h===cur?'aria-current="page"':""}>${I(ic)}<span>${esc(L[i])}</span></button>`).join("");
+    n.querySelectorAll(".nv").forEach(b=>b.onclick=()=>{ if(b.dataset.go==="#activiteiten") filter=""; go(b.dataset.go); });
+  }
   function go(hash){ if(!hash||hash==="#") hash="#start"; if(location.hash===hash) route(); else location.hash=hash; }
   function route(){
     const h=location.hash;
     window.scrollTo(0,0);
+    renderNav(["#activiteiten","#chat","#kleuren"].includes(h)?h:"#start");
     if(h==="#activiteiten") screenActs();
     else if(h==="#chat") screenChat();
     else if(h==="#kleuren") screenLegend();
