@@ -117,13 +117,15 @@ h2{font:700 30px/1.1 Mali,cursive;margin:0 0 8px;color:var(--coral);text-transfo
 .ask input{flex:1;font:500 17px Montserrat,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;min-height:48px;color:var(--ink)}
 .ask button{flex:none;width:48px;height:48px;border:0;background:var(--coral);color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer}
 .ask button .ic{width:22px;height:22px}
-nav#nav{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:2px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav#nav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:560px;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:2px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav#nav[hidden]{display:none}
 .nv{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--ink2);font:700 12.5px/1.15 Montserrat,sans-serif;padding:6px 2px;border-radius:14px;cursor:pointer;min-height:56px;text-align:center}
 .nv .ic{width:26px;height:26px}
 .nv[aria-current=page]{color:var(--coral);background:#FBE4DF}
 :lang(ar) .nv{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:14px}
-#askbar{position:sticky;bottom:70px;z-index:5}
+#askbar{position:fixed;bottom:70px;left:0;right:0;margin:0 auto;max-width:560px;z-index:5}
+.wrap{padding-bottom:84px}
+.wrap:has(#askbar form){padding-bottom:156px}
 footer{font-size:13px;color:var(--ink2);padding:14px 16px 20px;text-align:center;font-weight:600;position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -196,8 +198,8 @@ const UI = {
   uk:["Обери свою мову","Заходи","Постав запитання","Що буде незабаром?","Що означають кольори?","Зараз немає заходів. Запитай волонтера.","Безкоштовно","Спершу запишись у волонтера","Привіт! Що ти хочеш дізнатися? Натисни на запитання.","Маєш ще запитання?","Я цього не знаю. Запитай волонтера, він залюбки допоможе.","Напиши своє запитання","Надіслати","Прочитати вголос","Автоматично перекладено з нідерландської","Приклад: це ще не справжні заходи","Усе безкоштовно","Вітаємо!","Що ти хочеш зробити?","Усе"]
 };
 </script>
-<script src="icons.js"></script>
-<script src="voorbeeld.js"></script>
-<script src="app.js"></script>
+<script src="icons.js?v=3"></script>
+<script src="voorbeeld.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
