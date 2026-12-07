@@ -13,6 +13,43 @@
   function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   const CHIPCOL = ["#4F86B8","#B26120","#6B9B62","#D66B55","#7F36CD","#C9971F"];
 
+  /* Teksten die na de doelgroeptest van 4 december zijn toegevoegd */
+  const SITE_URL = "kkaffa2732005-maker.github.io/harlin-info";
+  const TX = {
+    intro:{
+      nl:"Harlin is een stichting in Den Haag. Je kunt hier terecht voor voedselhulp, een kop koffie en een praatje. Samen met Muze's Kus zijn er gratis activiteiten, zoals koken, knutselen en muziek.",
+      en:"Harlin is a foundation in The Hague. You can come here for food support, a cup of coffee and a chat. Together with Muze's Kus there are free activities, such as cooking, crafts and music.",
+      ar:"Harlin مؤسسة في لاهاي. يمكنك المجيء إلى هنا للحصول على مساعدة غذائية وفنجان قهوة وحديث لطيف. مع Muze's Kus توجد أنشطة مجانية، مثل الطبخ والأشغال اليدوية والموسيقى.",
+      tr:"Harlin, Lahey'de bir vakıftır. Buraya gıda yardımı, bir fincan kahve ve sohbet için gelebilirsin. Muze's Kus ile birlikte yemek, el işi ve müzik gibi ücretsiz etkinlikler var.",
+      pl:"Harlin to fundacja w Hadze. Możesz tu przyjść po pomoc żywnościową, na kawę i rozmowę. Razem z Muze's Kus są tu darmowe zajęcia, takie jak gotowanie, rękodzieło i muzyka.",
+      es:"Harlin es una fundación en La Haya. Aquí puedes venir por ayuda con alimentos, un café y una charla. Junto con Muze's Kus hay actividades gratuitas, como cocina, manualidades y música.",
+      fr:"Harlin est une fondation à La Haye. Tu peux venir ici pour de l'aide alimentaire, un café et une discussion. Avec Muze's Kus, il y a des activités gratuites, comme la cuisine, le bricolage et la musique.",
+      uk:"Фонд Harlin працює в Гаазі. Сюди можна прийти по продуктову допомогу, на каву й розмову. Разом із Muze's Kus тут є безкоштовні заходи, наприклад кулінарія, рукоділля та музика."},
+    chatTitle:{nl:"Heb je een vraag?",en:"Do you have a question?",ar:"هل لديك سؤال؟",tr:"Bir sorun mu var?",pl:"Masz pytanie?",es:"¿Tienes una pregunta?",fr:"Tu as une question ?",uk:"Маєш запитання?"},
+    chatSub:{nl:"Stel hem aan onze chat. Tik bijvoorbeeld op:",en:"Ask our chat. For example, tap:",ar:"اسأل الدردشة. اضغط مثلاً على:",tr:"Sohbetimize sor. Örneğin şuna dokun:",pl:"Zapytaj na naszym czacie. Dotknij na przykład:",es:"Pregunta a nuestro chat. Por ejemplo, toca:",fr:"Pose-la à notre chat. Touche par exemple :",uk:"Запитай у нашому чаті. Наприклад, натисни:"},
+    openChat:{nl:"Open de chat",en:"Open the chat",ar:"افتح الدردشة",tr:"Sohbeti aç",pl:"Otwórz czat",es:"Abrir el chat",fr:"Ouvrir le chat",uk:"Відкрити чат"},
+    hello:{
+      nl:"Hoi! Ik beantwoord vragen over Harlin en Muze's Kus. Tik hieronder op een voorbeeldvraag, of typ zelf je vraag onderin.",
+      en:"Hi! I answer questions about Harlin and Muze's Kus. Tap an example question below, or type your own question at the bottom.",
+      ar:"مرحباً! أجيب عن الأسئلة حول Harlin و Muze's Kus. اضغط على أحد الأسئلة أدناه، أو اكتب سؤالك في الأسفل.",
+      tr:"Merhaba! Harlin ve Muze's Kus hakkındaki soruları yanıtlıyorum. Aşağıdaki örnek sorulardan birine dokun ya da kendi sorunu en alta yaz.",
+      pl:"Cześć! Odpowiadam na pytania o Harlin i Muze's Kus. Dotknij przykładowego pytania poniżej albo wpisz własne pytanie na dole.",
+      es:"¡Hola! Respondo preguntas sobre Harlin y Muze's Kus. Toca una pregunta de ejemplo o escribe tu propia pregunta abajo.",
+      fr:"Bonjour ! Je réponds aux questions sur Harlin et Muze's Kus. Touche un exemple de question ci-dessous, ou écris ta propre question en bas.",
+      uk:"Привіт! Я відповідаю на запитання про Harlin і Muze's Kus. Натисни на приклад запитання нижче або напиши своє запитання внизу."},
+    examples:{nl:"Voorbeeldvragen",en:"Example questions",ar:"أمثلة على الأسئلة",tr:"Örnek sorular",pl:"Przykładowe pytania",es:"Preguntas de ejemplo",fr:"Exemples de questions",uk:"Приклади запитань"},
+    actsTitle:{nl:"Wat kun je bij ons doen?",en:"What can you do here?",ar:"ماذا يمكنك أن تفعل عندنا؟",tr:"Burada neler yapabilirsin?",pl:"Co możesz u nas robić?",es:"¿Qué puedes hacer aquí?",fr:"Que peux-tu faire chez nous ?",uk:"Що можна робити в нас?"},
+    allActs:{nl:"Bekijk alle activiteiten",en:"See all activities",ar:"شاهد كل الأنشطة",tr:"Tüm etkinlikleri gör",pl:"Zobacz wszystkie zajęcia",es:"Ver todas las actividades",fr:"Voir toutes les activités",uk:"Переглянути всі заходи"},
+    qrTitle:{nl:"Zo scan je een QR-code",en:"How to scan a QR code",ar:"كيف تمسح رمز QR",tr:"QR kod nasıl okutulur",pl:"Jak zeskanować kod QR",es:"Cómo escanear un código QR",fr:"Comment scanner un code QR",uk:"Як відсканувати QR-код"},
+    qrSub:{nl:"Wil je deze pagina aan iemand anders laten zien? Laat diegene deze code scannen.",en:"Want to show this page to someone else? Let them scan this code.",ar:"هل تريد أن تُري هذه الصفحة لشخص آخر؟ دعه يمسح هذا الرمز.",tr:"Bu sayfayı başka birine göstermek mi istiyorsun? Bu kodu okutmasını iste.",pl:"Chcesz pokazać tę stronę komuś innemu? Niech zeskanuje ten kod.",es:"¿Quieres enseñar esta página a otra persona? Que escanee este código.",fr:"Tu veux montrer cette page à quelqu'un ? Demande-lui de scanner ce code.",uk:"Хочеш показати цю сторінку комусь іншому? Нехай відсканує цей код."},
+    qr1:{nl:"Open de camera van je telefoon.",en:"Open your phone's camera.",ar:"افتح كاميرا هاتفك.",tr:"Telefonunun kamerasını aç.",pl:"Otwórz aparat w telefonie.",es:"Abre la cámara de tu teléfono.",fr:"Ouvre l'appareil photo de ton téléphone.",uk:"Відкрий камеру на телефоні."},
+    qr2:{nl:"Richt de camera op de code en houd hem stil. Je hoeft geen foto te maken.",en:"Point the camera at the code and hold still. You don't need to take a photo.",ar:"وجّه الكاميرا نحو الرمز وثبّتها. لا داعي لالتقاط صورة.",tr:"Kamerayı koda tut ve sabit dur. Fotoğraf çekmene gerek yok.",pl:"Skieruj aparat na kod i trzymaj nieruchomo. Nie musisz robić zdjęcia.",es:"Apunta la cámara al código y no la muevas. No hace falta hacer una foto.",fr:"Vise le code avec l'appareil et ne bouge pas. Pas besoin de prendre une photo.",uk:"Наведи камеру на код і тримай нерухомо. Фотографувати не потрібно."},
+    qr3:{nl:"Tik op de link die op je scherm verschijnt.",en:"Tap the link that appears on your screen.",ar:"اضغط على الرابط الذي يظهر على شاشتك.",tr:"Ekranında çıkan bağlantıya dokun.",pl:"Dotknij linku, który pojawi się na ekranie.",es:"Toca el enlace que aparece en tu pantalla.",fr:"Touche le lien qui apparaît sur ton écran.",uk:"Натисни на посилання, що з'явиться на екрані."},
+    qrNo:{nl:"Lukt het niet? Typ dit adres in je internetbrowser:",en:"Doesn't work? Type this address in your web browser:",ar:"لم ينجح ذلك؟ اكتب هذا العنوان في متصفح الإنترنت:",tr:"Olmadı mı? Bu adresi internet tarayıcına yaz:",pl:"Nie działa? Wpisz ten adres w przeglądarce:",es:"¿No funciona? Escribe esta dirección en tu navegador:",fr:"Ça ne marche pas ? Tape cette adresse dans ton navigateur :",uk:"Не виходить? Введи цю адресу в браузері:"}
+  };
+  function tx(k){ return (TX[k]||{})[lang] || (TX[k]||{}).nl || ""; }
+  let pendingAsk = null;
+
   /* ---------- CSV ---------- */
   function parseCSV(text){
     const rows=[]; let row=[], cur="", q=false;
@@ -89,21 +126,48 @@
       <div class="langs">${LANGS.map(l=>`<button class="lang" data-l="${l.k}" lang="${l.k}" ${l.rtl?'dir="rtl"':""}>${l.name}</button>`).join("")}</div></div>`;
     main.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{ setLang(b.dataset.l); store("harlin_lang",b.dataset.l); go(next||"#"); });
   }
+  function exampleItems(){
+    /* drie korte voorbeeldvragen: wat is er binnenkort, kost het geld, waar is het */
+    const pick=["geld","plek"].map(ic=>VRAGEN.findIndex(v=>(v.icoon||"")===ic)).filter(i=>i>=0);
+    return [{ic:I("kalender"),txt:t("soon"),act:"soon",col:"#E8403F"}]
+      .concat(pick.map((i,n)=>({ic:chipIcon(VRAGEN[i]),txt:field(VRAGEN[i],"vraag"),act:i,col:CHIPCOL[(n+1)%CHIPCOL.length]})));
+  }
   function screenHome(){
     askbar.innerHTML="";
+    const ex=exampleItems();
     main.innerHTML = `<section class="hero">
-        <h2>${esc(t("welcome"))}</h2><p class="lead">${esc(t("sub"))}</p>
-        <div class="tiles">${CATORDER.map(c=>`<button class="tile" style="${cv(c)}" data-c="${c}">${I(c)}<span>${esc(catName(c))}</span></button>`).join("")}</div>
+        <h2>${esc(t("welcome"))}</h2>
+        <p class="intro">${esc(tx("intro"))}</p>
+        <div class="free">${I("vink")}${esc(t("allFree"))}</div>
       </section>
-      <div class="actions">
-        ${DEMO?`<div class="demo" style="margin:0">${I("vraag",20)}${esc(t("demo"))}</div>`:""}
-        <button class="big" data-go="#activiteiten"><span class="bub">${I("kalender")}</span>${esc(t("activities"))}<span class="go">${I("stuur")}</span></button>
-        <button class="big" data-go="#chat"><span class="bub" style="background:#4F86B8">${I("chat")}</span>${esc(t("ask"))}<span class="go">${I("stuur")}</span></button>
-        <button class="big" data-go="#kleuren"><span class="bub" style="background:#6B9B62">${I("kleur")}</span>${esc(t("legend"))}<span class="go">${I("stuur")}</span></button>
-      </div>
-      <div class="free">${I("vink")}${esc(t("allFree"))}</div>`;
+      ${DEMO?`<div class="demo" style="margin:0 18px 14px">${I("vraag",20)}${esc(t("demo"))}</div>`:""}
+      <section class="chatcard" aria-labelledby="chatcardh">
+        <div class="cch"><span class="bub">${I("chat")}</span><div><h3 id="chatcardh">${esc(tx("chatTitle"))}</h3><p>${esc(tx("chatSub"))}</p></div></div>
+        <div class="exq">${ex.map((it,i)=>`<button class="chip" data-x="${i}"><span class="cic" style="--c:${it.col}">${it.ic}</span>${esc(it.txt)}</button>`).join("")}</div>
+        <button class="opench" data-go="#chat">${I("chat")}${esc(tx("openChat"))}<span class="go flip">${I("stuur")}</span></button>
+      </section>
+      <section class="actsec" aria-labelledby="actsh">
+        <h3 class="sech" id="actsh">${esc(tx("actsTitle"))}</h3>
+        <div class="tiles">${CATORDER.map(c=>`<button class="tile" style="${cv(c)}" data-c="${c}">${I(c)}<span>${esc(catName(c))}</span></button>`).join("")}</div>
+        <div class="actions">
+          <button class="big" data-go="#activiteiten"><span class="bub">${I("kalender")}</span>${esc(tx("allActs"))}<span class="go">${I("stuur")}</span></button>
+          <button class="big" data-go="#kleuren"><span class="bub" style="background:#6B9B62">${I("kleur")}</span>${esc(t("legend"))}<span class="go">${I("stuur")}</span></button>
+        </div>
+      </section>
+      <section class="qrsec" aria-labelledby="qrh">
+        <h3 class="sech" id="qrh">${I("qr",26)}${esc(tx("qrTitle"))}</h3>
+        <p class="lead">${esc(tx("qrSub"))}</p>
+        <div class="qrbox"><img src="qr.png" width="150" height="150" alt="QR-code"></div>
+        <ol class="steps">
+          <li>${I("camera")}<b>1</b><span>${esc(tx("qr1"))}</span></li>
+          <li>${I("qr")}<b>2</b><span>${esc(tx("qr2"))}</span></li>
+          <li>${I("tik")}<b>3</b><span>${esc(tx("qr3"))}</span></li>
+        </ol>
+        <p class="nourl">${esc(tx("qrNo"))}<br><bdi dir="ltr" class="url">${esc(SITE_URL)}</bdi></p>
+      </section>`;
     main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
     main.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{ filter=b.dataset.c; go("#activiteiten"); });
+    main.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{ pendingAsk=ex[+b.dataset.x]; go("#chat"); });
   }
   function screenActs(){
     askbar.innerHTML="";
@@ -150,11 +214,12 @@
   let lastMe=null;
   function me(text){ const r=document.createElement("div"); lastMe=r; r.className="row me"; r.innerHTML=`<div class="msg"></div>`; r.firstChild.textContent=text; chatEl.appendChild(r); }
   function chipIcon(v){ const n=(v.icoon||"").trim(); return I(n) || esc(n||"?"); }
-  function chips(){
+  function chips(first){
     const wrap=document.createElement("div"); wrap.className="chips";
+    if(first){ const l=document.createElement("p"); l.className="exlabel"; l.textContent=tx("examples"); wrap.appendChild(l); }
     const items=[{ic:I("kalender"),txt:t("soon"),act:"soon",col:"#E8403F"}]
       .concat(VRAGEN.map((v,i)=>({ic:chipIcon(v),txt:field(v,"vraag"),act:i,col:CHIPCOL[i%CHIPCOL.length]})));
-    wrap.innerHTML=items.map((it,i)=>`<button class="chip" data-i="${i}"><span class="cic" style="--c:${it.col}">${it.ic}</span>${esc(it.txt)}</button>`).join("");
+    wrap.insertAdjacentHTML("beforeend",items.map((it,i)=>`<button class="chip" data-i="${i}"><span class="cic" style="--c:${it.col}">${it.ic}</span>${esc(it.txt)}</button>`).join(""));
     wrap.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ const it=items[+b.dataset.i]; wrap.remove(); me(it.txt); answer(it.act); });
     chatEl.appendChild(wrap); scrollDown();
   }
@@ -206,7 +271,8 @@
     askbar.innerHTML=`<form class="ask" id="askform"><input id="askin" autocomplete="off" placeholder="${esc(t("placeholder"))}" aria-label="${esc(t("placeholder"))}"><button aria-label="${esc(t("send"))}"><span class="flip">${I("stuur")}</span></button></form>`;
     $("#askform").onsubmit=e=>{ e.preventDefault(); const v=$("#askin").value.trim(); if(!v) return;
       $("#askin").value=""; chatEl.querySelectorAll(".chips").forEach(c=>c.remove()); me(v); answer(match(v)); };
-    bot(t("hello"),"",true); chips();
+    bot(tx("hello"),"",true);
+    if(pendingAsk){ const it=pendingAsk; pendingAsk=null; me(it.txt); answer(it.act); } else chips(true);
   }
 
   /* ---------- taal en routes ---------- */
@@ -216,11 +282,11 @@
     document.documentElement.lang=lang; document.documentElement.dir=L.rtl?"rtl":"ltr";
     $("#langbtn").innerHTML=I("taal")+lang.toUpperCase();
   }
-  const NAV={nl:["Start","Activiteiten","Vragen","Kleuren"],en:["Home","Activities","Questions","Colours"],ar:["الرئيسية","الأنشطة","الأسئلة","الألوان"],tr:["Ana sayfa","Etkinlikler","Sorular","Renkler"],pl:["Start","Zajęcia","Pytania","Kolory"],es:["Inicio","Actividades","Preguntas","Colores"],fr:["Accueil","Activités","Questions","Couleurs"],uk:["Головна","Заходи","Питання","Кольори"]};
+  const NAV={nl:["Start","Activiteiten","Chat","Kleuren"],en:["Home","Activities","Chat","Colours"],ar:["الرئيسية","الأنشطة","الدردشة","الألوان"],tr:["Ana sayfa","Etkinlikler","Sohbet","Renkler"],pl:["Start","Zajęcia","Czat","Kolory"],es:["Inicio","Actividades","Chat","Colores"],fr:["Accueil","Activités","Chat","Couleurs"],uk:["Головна","Заходи","Чат","Кольори"]};
   function renderNav(cur){
     const n=$("#nav"), L=NAV[lang]||NAV.nl, items=[["#start","huis"],["#activiteiten","kalender"],["#chat","chat"],["#kleuren","kleur"]];
     n.hidden=false;
-    n.innerHTML=items.map(([h,ic],i)=>`<button class="nv" data-go="${h}" ${h===cur?'aria-current="page"':""}>${I(ic)}<span>${esc(L[i])}</span></button>`).join("");
+    n.innerHTML=items.map(([h,ic],i)=>`<button class="nv${h==="#chat"?" nvchat":""}" data-go="${h}" ${h===cur?'aria-current="page"':""}>${h==="#chat"?`<span class="nvb">${I(ic)}</span>`:I(ic)}<span>${esc(L[i])}</span></button>`).join("");
     n.querySelectorAll(".nv").forEach(b=>b.onclick=()=>{ if(b.dataset.go==="#activiteiten") filter=""; go(b.dataset.go); });
   }
   function go(hash){ if(!hash||hash==="#") hash="#start"; if(location.hash===hash) route(); else location.hash=hash; }

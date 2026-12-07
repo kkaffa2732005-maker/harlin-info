@@ -126,6 +126,38 @@ nav#nav[hidden]{display:none}
 #askbar{position:fixed;bottom:70px;left:0;right:0;margin:0 auto;max-width:560px;z-index:5}
 .wrap{padding-bottom:84px}
 .wrap:has(#askbar form){padding-bottom:156px}
+.intro{max-width:440px;margin:0 auto;font-size:17px;line-height:1.5;color:var(--ink)}
+.hero .free{margin:12px 0 14px}
+.chatcard{margin:4px 14px 8px;padding:16px 14px 14px;border-radius:26px;background:#EAF1F8;border:3px solid #4F86B8}
+.cch{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.cch .bub{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#4F86B8}
+.cch .bub .ic{width:30px;height:30px}
+.cch h3{margin:0;font:700 24px/1.1 Mali,cursive;color:#2F5F8C;text-transform:uppercase;letter-spacing:1px}
+.cch p{margin:3px 0 0;font-size:15px;color:var(--ink2);font-weight:600}
+.exq{display:grid;gap:8px;margin-bottom:12px}
+.opench{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:999px;background:#4F86B8;color:#fff;font:700 19px Montserrat,sans-serif;cursor:pointer}
+.opench .ic{width:24px;height:24px}
+.opench .go{margin:0;color:#fff}
+.opench:active{transform:scale(.98)}
+.sech{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font:700 24px/1.15 Mali,cursive;color:var(--coral);text-transform:uppercase;letter-spacing:1px;margin:0 0 12px}
+.sech .ic{width:26px;height:26px}
+.actsec{margin:22px 0 0;padding:20px 18px 0;border-top:3px dotted var(--line)}
+.actsec .actions{padding:16px 0 4px}
+.qrsec{margin:26px 0 8px;padding:20px 18px 0;border-top:3px dotted var(--line);text-align:center}
+.qrsec .lead{max-width:420px;margin:0 auto 12px;font-size:16px}
+.qrbox{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px}
+.qrbox img{display:block;width:150px;height:150px;image-rendering:pixelated}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;text-align:start}
+.steps li{display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px 12px;font-size:16px;font-weight:600}
+.steps li .ic{flex:none;width:30px;height:30px;color:var(--coral)}
+.steps li b{flex:none;font:700 24px Mali,cursive;color:var(--coral);min-width:18px;text-align:center}
+.nourl{font-size:15px;color:var(--ink2);margin:14px 0 4px}
+.nourl .url{display:inline-block;margin-top:4px;font-weight:700;color:var(--ink);background:#fff;border:2px dashed var(--line);border-radius:10px;padding:4px 10px;overflow-wrap:anywhere}
+.exlabel{margin:0 0 2px;font-size:13px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.5px}
+.nvchat .nvb{display:grid;place-items:center;width:34px;height:34px;margin-top:-2px;border-radius:50%;background:#4F86B8;color:#fff}
+.nvchat .nvb .ic{width:21px;height:21px}
+.nvchat{color:#2F5F8C}
+.nvchat[aria-current=page]{background:#EAF1F8;color:#2F5F8C}
 footer{font-size:13px;color:var(--ink2);padding:14px 16px 20px;text-align:center;font-weight:600;position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -198,8 +230,8 @@ const UI = {
   uk:["Обери свою мову","Заходи","Постав запитання","Що буде незабаром?","Що означають кольори?","Зараз немає заходів. Запитай волонтера.","Безкоштовно","Спершу запишись у волонтера","Привіт! Що ти хочеш дізнатися? Натисни на запитання.","Маєш ще запитання?","Я цього не знаю. Запитай волонтера, він залюбки допоможе.","Напиши своє запитання","Надіслати","Прочитати вголос","Автоматично перекладено з нідерландської","Приклад: це ще не справжні заходи","Усе безкоштовно","Вітаємо!","Що ти хочеш зробити?","Усе"]
 };
 </script>
-<script src="icons.js?v=3"></script>
-<script src="voorbeeld.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="icons.js?v=4"></script>
+<script src="voorbeeld.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

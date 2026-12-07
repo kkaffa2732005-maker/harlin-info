@@ -26,6 +26,9 @@ window.ICONS = {
   huis:      '<path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
   stuur:     '<path d="M4 12h15M13 6l6 6-6 6"/>',
   vink:      '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  camera:    '<path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+  qr:        '<rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v.01M14.5 20.5h6v-3"/>',
+  tik:       '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9.5a1.5 1.5 0 0 1 3 0v1.5a1.5 1.5 0 0 1 3 0v4c0 3-2 5.5-5 5.5h-1c-2 0-3.2-.8-4.3-2.3L4.6 15a1.5 1.5 0 0 1 2.4-1.8L9 15"/>',
   terug:     '<path d="M20 12H5M11 6l-6 6 6 6"/>'
 };
 window.icon = function(name, size){
