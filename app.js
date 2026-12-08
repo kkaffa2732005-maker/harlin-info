@@ -308,7 +308,7 @@
       if(!SHEET_ACTIVITEITEN_CSV || !SHEET_VRAGEN_CSV) throw 0;
       [ACT,VRAGEN]=await Promise.all([loadCSV(SHEET_ACTIVITEITEN_CSV),loadCSV(SHEET_VRAGEN_CSV)]);
       VRAGEN=VRAGEN.filter(v=>(v.vraag_nl||"").trim());
-    }catch(e){ ACT=window.VOORBEELD_ACTIVITEITEN||[]; VRAGEN=window.VOORBEELD_VRAGEN||[]; DEMO=true; }
+    }catch(e){ ACT=window.VOORBEELD_ACTIVITEITEN||[]; VRAGEN=window.VOORBEELD_VRAGEN||[]; DEMO=false; /* activiteiten komen nu uit het boekje */ }
     $("#foot").textContent="Stichting Harlin · Ketelstraat 23, Den Haag";
     const chosen=new URLSearchParams(location.search).get("lang")||store("harlin_lang");
     if(chosen){ setLang(chosen); route(); } else { setLang("nl"); screenLang(location.hash||"#"); }
