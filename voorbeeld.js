@@ -20,9 +20,6 @@
   const ADDR = "Ketelstraat 23, 2516 VT Den Haag";
 
   window.VOORBEELD_ACTIVITEITEN = [
-    row({datum:nextDow(5,0), tijd:"12:30 - 14:00", soort:"eten", aanmelden:""},
-      ["De Kleurrijke Eettafel","De Kleurrijke Eettafel","De Kleurrijke Eettafel","De Kleurrijke Eettafel","De Kleurrijke Eettafel","De Kleurrijke Eettafel","De Kleurrijke Eettafel","De Kleurrijke Eettafel"],
-      ["Samen eten en kennismaken.","Eat together and get to know each other.","نأكل معاً ونتعرّف على بعضنا.","Birlikte yemek yiyip tanışalım.","Wspólny posiłek i poznawanie się.","Comer juntos y conocernos.","Manger ensemble et faire connaissance.","Їмо разом і знайомимося."]),
     row({datum:nextDow(3,0), tijd:"14:00 - 16:00", soort:"creatief", aanmelden:""},
       ["Kralen en klei","Beads and clay","الخرز والصلصال","Boncuk ve kil","Koraliki i glina","Cuentas y arcilla","Perles et argile","Намистини та глина"],
       ["Maak je eigen armband of ketting. Alle spullen zijn er.","Make your own bracelet or necklace. All materials are there.","اصنع سوارك أو قلادتك بنفسك. كل الأدوات متوفرة.","Kendi bilekliğini ya da kolyeni yap. Tüm malzemeler hazır.","Zrób własną bransoletkę lub naszyjnik. Wszystkie materiały są na miejscu.","Haz tu propia pulsera o collar. Todo el material está allí.","Fabrique ton propre bracelet ou collier. Tout le matériel est sur place.","Зроби власний браслет чи намисто. Усі матеріали є на місці."]),
