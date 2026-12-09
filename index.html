@@ -7,14 +7,14 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mali:wght@700&family=Montserrat:wght@500;600;700&family=Baloo+Bhaijaan+2:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@700&family=Archivo+Black&family=Montserrat:wght@500;600;700&family=Baloo+Bhaijaan+2:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm en rustig, zoals het boekje van Harlin en Muze's Kus.
    IDEA: het boekje op je telefoon: crème papier, koraalrode handletters, getekende golflijnen.
    PICTURE: zeven categorie-pictogrammen in eigen kleur, gelijk aan het boekje.
-   COLOUR and TYPE: crème #FBF1EB, koraal #E8403F, inkt #3A2A2A; Mali (koppen), Montserrat (tekst), Baloo Bhaijaan 2 (Arabisch).
+   COLOUR and TYPE (styletile boekje): crème #FAF2E9, koraal #FB3838, bruin #544033, bordeaux #801D2B; Archivo Black (naam), Mali (koppen), Montserrat (tekst), Baloo Bhaijaan 2 (Arabisch). More Sugar staat niet als webfont online, daarom Mali voor de koppen.
    LAYOUT: één kolom, max 560px, ruime kaarten, vraagbalk onderin. */
-:root{color-scheme:light;--ink:#3A2A2A;--ink2:#6B5551;--cream:#FBF1EB;--paper:#FFFAF6;--line:#EED8CE;--coral:#E8403F;--pink:#E7A9D0;--r:22px}
+:root{color-scheme:light;--ink:#544033;--ink2:#801D2B;--cream:#FAF2E9;--paper:#FFFBF6;--line:#EAD9CC;--coral:#FB3838;--wine:#801D2B;--pink:#F4B9B0;--r:22px}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--cream)}
 body{margin:0;color:var(--ink);font:500 18px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -24,8 +24,8 @@ body{margin:0;color:var(--ink);font:500 18px/1.5 Montserrat,system-ui,sans-serif
 .stripe{height:14px;margin-top:10px;border-top:3px solid var(--pink);border-bottom:3px solid var(--pink)}
 header{display:flex;align-items:center;gap:8px;padding:10px 16px 12px;position:sticky;top:0;z-index:5;background:var(--cream)}
 .brand{flex:1;line-height:1;cursor:pointer;background:none;border:0;padding:4px 0;text-align:start;color:var(--coral);font:inherit}
-.brand b{display:block;font:700 27px Mali,cursive;letter-spacing:1px;text-transform:uppercase}
-.brand small{font-size:13px;color:var(--ink2);font-weight:600}
+.brand b{display:block;font:400 22px/1.05 "Archivo Black",Montserrat,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.brand small{font-size:12.5px;color:var(--ink2);font-weight:600}
 .pill{min-height:44px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:0 14px;font:700 16px Montserrat,sans-serif;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink)}
 .pill .ic{width:20px;height:20px;color:var(--coral)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6595BD;outline-offset:3px}
@@ -128,14 +128,14 @@ nav#nav[hidden]{display:none}
 .wrap:has(#askbar form){padding-bottom:156px}
 .intro{max-width:440px;margin:0 auto;font-size:17px;line-height:1.5;color:var(--ink)}
 .hero .free{margin:12px 0 14px}
-.chatcard{margin:4px 14px 8px;padding:16px 14px 14px;border-radius:26px;background:#EAF1F8;border:3px solid #4F86B8}
+.chatcard{margin:4px 14px 8px;padding:16px 14px 14px;border-radius:26px;background:#fff;border:3px solid var(--wine)}
 .cch{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.cch .bub{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#4F86B8}
+.cch .bub{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--wine)}
 .cch .bub .ic{width:30px;height:30px}
-.cch h3{margin:0;font:700 24px/1.1 Mali,cursive;color:#2F5F8C;text-transform:uppercase;letter-spacing:1px}
+.cch h3{margin:0;font:700 24px/1.1 Mali,cursive;color:var(--wine);text-transform:uppercase;letter-spacing:1px}
 .cch p{margin:3px 0 0;font-size:15px;color:var(--ink2);font-weight:600}
 .exq{display:grid;gap:8px;margin-bottom:12px}
-.opench{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:999px;background:#4F86B8;color:#fff;font:700 19px Montserrat,sans-serif;cursor:pointer}
+.opench{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--wine);color:#fff;font:700 19px Montserrat,sans-serif;cursor:pointer}
 .opench .ic{width:24px;height:24px}
 .opench .go{margin:0;color:#fff}
 .opench:active{transform:scale(.98)}
@@ -154,10 +154,17 @@ nav#nav[hidden]{display:none}
 .nourl{font-size:15px;color:var(--ink2);margin:14px 0 4px}
 .nourl .url{display:inline-block;margin-top:4px;font-weight:700;color:var(--ink);background:#fff;border:2px dashed var(--line);border-radius:10px;padding:4px 10px;overflow-wrap:anywhere}
 .exlabel{margin:0 0 2px;font-size:13px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.5px}
-.nvchat .nvb{display:grid;place-items:center;width:34px;height:34px;margin-top:-2px;border-radius:50%;background:#4F86B8;color:#fff}
+.nvchat .nvb{display:grid;place-items:center;width:34px;height:34px;margin-top:-2px;border-radius:50%;background:var(--wine);color:#fff}
 .nvchat .nvb .ic{width:21px;height:21px}
-.nvchat{color:#2F5F8C}
-.nvchat[aria-current=page]{background:#EAF1F8;color:#2F5F8C}
+.nvchat{color:var(--wine)}
+.nvchat[aria-current=page]{background:#F6E3E3;color:var(--wine)}
+.tile .ic,.lg .ic{box-sizing:border-box;border:2px solid var(--c);border-radius:50%;padding:5px;background:#fff}
+.tile .ic{width:48px;height:48px}
+.lg .ic{width:44px;height:44px;padding:6px}
+.card .icn{background:#fff!important;border:2px solid var(--c)!important}
+.fchip .dot{background:#fff!important;border:2px solid var(--c)}
+.tile{background:#fff!important;border-color:var(--line)!important}
+.lg{background:#fff!important;border-color:var(--line)!important}
 footer{font-size:13px;color:var(--ink2);padding:14px 16px 20px;text-align:center;font-weight:600;position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -168,7 +175,7 @@ footer{font-size:13px;color:var(--ink2);padding:14px 16px 20px;text-align:center
   <svg class="wave" aria-hidden="true" width="240" height="220" viewBox="0 0 240 220" style="left:-90px;bottom:120px"><path d="M230 20C160 10 90 40 100 100s100 70 80 110M20 60c40 0 80 30 60 90" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
   <div class="stripe"></div>
   <header>
-    <button class="brand" id="homebtn" aria-label="Start"><b>Harlin</b><small><bdi dir="ltr">&amp; Muze's Kus</bdi></small></button>
+    <button class="brand" id="homebtn" aria-label="Start"><b><bdi dir="ltr">Harlin &amp; Muze's Kus</bdi></b><small>Stichting Harlin · Stichting Muze's Kus</small></button>
     <button class="pill" id="langbtn" aria-label="Taal / Language"></button>
   </header>
   <main id="main"></main>
@@ -198,12 +205,12 @@ const LANGS = [
 
 const CATS = {
   natuur:   {c:"#6B9B62"},
-  creatief: {c:"#E8A21E"},
-  eten:     {c:"#B26120"},
-  leren:    {c:"#4F86B8"},
+  creatief: {c:"#FF4BE2"},
+  eten:     {c:"#544033"},
+  leren:    {c:"#6595BD"},
   naaien:   {c:"#7F36CD"},
-  muziek:   {c:"#C9971F"},
-  dans:     {c:"#D66B55"}
+  muziek:   {c:"#F67518"},
+  dans:     {c:"#004AAD"}
 };
 const CATORDER = ["natuur","creatief","eten","leren","naaien","muziek","dans"];
 
@@ -230,8 +237,8 @@ const UI = {
   uk:["Обери свою мову","Заходи","Постав запитання","Що буде незабаром?","Що означають кольори?","Зараз немає заходів. Запитай волонтера.","Безкоштовно","Запишися за тиждень","Привіт! Що ти хочеш дізнатися? Натисни на запитання.","Маєш ще запитання?","Я цього не знаю. Запитай волонтера, він залюбки допоможе.","Напиши своє запитання","Надіслати","Прочитати вголос","Автоматично перекладено з нідерландської","Приклад: це ще не справжні заходи","Усе безкоштовно","Вітаємо!","Що ти хочеш зробити?","Усе"]
 };
 </script>
-<script src="icons.js?v=6"></script>
-<script src="voorbeeld.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="icons.js?v=7"></script>
+<script src="voorbeeld.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

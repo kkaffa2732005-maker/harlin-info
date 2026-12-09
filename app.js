@@ -11,7 +11,7 @@
   function catName(c){ return (CATNAME[lang]||CATNAME.nl)[CATORDER.indexOf(c)]; }
   function field(o, base){ if((base==="titel"||base==="antwoord") && /^j/i.test(o.niet_vertalen||"")) return (o[base+"_nl"]||"").trim(); return (o[base+"_"+lang]||"").trim() || (o[base+"_nl"]||"").trim(); }
   function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-  const CHIPCOL = ["#4F86B8","#B26120","#6B9B62","#D66B55","#7F36CD","#C9971F"];
+  const CHIPCOL = ["#801D2B","#FB3838","#544033"];
 
   /* Teksten die na de doelgroeptest van 4 december zijn toegevoegd */
   const SITE_URL = "kkaffa2732005-maker.github.io/harlin-info";
@@ -45,6 +45,16 @@
     qr1:{nl:"Open de camera van je telefoon.",en:"Open your phone's camera.",ar:"افتح كاميرا هاتفك.",tr:"Telefonunun kamerasını aç.",pl:"Otwórz aparat w telefonie.",es:"Abre la cámara de tu teléfono.",fr:"Ouvre l'appareil photo de ton téléphone.",uk:"Відкрий камеру на телефоні."},
     qr2:{nl:"Richt de camera op de code en houd hem stil. Je hoeft geen foto te maken.",en:"Point the camera at the code and hold still. You don't need to take a photo.",ar:"وجّه الكاميرا نحو الرمز وثبّتها. لا داعي لالتقاط صورة.",tr:"Kamerayı koda tut ve sabit dur. Fotoğraf çekmene gerek yok.",pl:"Skieruj aparat na kod i trzymaj nieruchomo. Nie musisz robić zdjęcia.",es:"Apunta la cámara al código y no la muevas. No hace falta hacer una foto.",fr:"Vise le code avec l'appareil et ne bouge pas. Pas besoin de prendre une photo.",uk:"Наведи камеру на код і тримай нерухомо. Фотографувати не потрібно."},
     qr3:{nl:"Tik op de link die op je scherm verschijnt.",en:"Tap the link that appears on your screen.",ar:"اضغط على الرابط الذي يظهر على شاشتك.",tr:"Ekranında çıkan bağlantıya dokun.",pl:"Dotknij linku, który pojawi się na ekranie.",es:"Toca el enlace que aparece en tu pantalla.",fr:"Touche le lien qui apparaît sur ton écran.",uk:"Натисни на посилання, що з'явиться на екрані."},
+    women:{nl:"De activiteiten zijn bedoeld voor vrouwen. Meld je een week van tevoren aan bij een vrijwilliger.",en:"The activities are meant for women. Sign up with a volunteer one week in advance.",ar:"الأنشطة مخصصة للنساء. سجّلي عند أحد المتطوعين قبل أسبوع.",tr:"Etkinlikler kadınlar içindir. Bir hafta önceden bir gönüllüye kaydol.",pl:"Zajęcia są przeznaczone dla kobiet. Zapisz się u wolontariusza tydzień wcześniej.",es:"Las actividades son para mujeres. Apúntate con un voluntario una semana antes.",fr:"Les activités sont destinées aux femmes. Inscris-toi auprès d'un bénévole une semaine avant.",uk:"Заходи призначені для жінок. Запишися у волонтера за тиждень."},
+    catdesc:{
+      nl:["Tuinieren, planten en buitenactiviteiten","Klei, kralen, schilderen, knutselen en sieraden maken","Samen koken en bakken","Laptop, telefoon, foto's maken en handige tips","Naaien, borduren, haken en breien","Samen zingen en muziek luisteren","Dansen, sporten, bewegen en theater"],
+      en:["Gardening, plants and outdoor activities","Clay, beads, painting, crafts and making jewellery","Cooking and baking together","Laptop, phone, taking photos and useful tips","Sewing, embroidery, crochet and knitting","Singing together and listening to music","Dancing, sports, exercise and theatre"],
+      ar:["البستنة والنباتات والأنشطة في الهواء الطلق","الصلصال والخرز والرسم والأشغال اليدوية وصنع الحلي","الطبخ والخَبز معاً","الحاسوب والهاتف والتصوير ونصائح مفيدة","الخياطة والتطريز والكروشيه والحياكة","الغناء معاً والاستماع إلى الموسيقى","الرقص والرياضة والحركة والمسرح"],
+      tr:["Bahçe işleri, bitkiler ve açık hava etkinlikleri","Kil, boncuk, resim, el işi ve takı yapımı","Birlikte yemek ve hamur işi yapma","Dizüstü bilgisayar, telefon, fotoğraf çekme ve faydalı ipuçları","Dikiş, nakış, tığ işi ve örgü","Birlikte şarkı söyleme ve müzik dinleme","Dans, spor, hareket ve tiyatro"],
+      pl:["Ogrodnictwo, rośliny i zajęcia na zewnątrz","Glina, koraliki, malowanie, rękodzieło i robienie biżuterii","Wspólne gotowanie i pieczenie","Laptop, telefon, robienie zdjęć i przydatne wskazówki","Szycie, haft, szydełkowanie i robienie na drutach","Wspólne śpiewanie i słuchanie muzyki","Taniec, sport, ruch i teatr"],
+      es:["Jardinería, plantas y actividades al aire libre","Arcilla, cuentas, pintura, manualidades y bisutería","Cocinar y hornear juntos","Portátil, teléfono, hacer fotos y consejos útiles","Costura, bordado, ganchillo y punto","Cantar juntos y escuchar música","Baile, deporte, movimiento y teatro"],
+      fr:["Jardinage, plantes et activités en plein air","Argile, perles, peinture, bricolage et bijoux","Cuisiner et pâtisser ensemble","Ordinateur, téléphone, photos et astuces utiles","Couture, broderie, crochet et tricot","Chanter ensemble et écouter de la musique","Danse, sport, mouvement et théâtre"],
+      uk:["Садівництво, рослини та заходи надворі","Глина, намистини, малювання, рукоділля та прикраси","Готуємо й печемо разом","Ноутбук, телефон, фотографія та корисні поради","Шиття, вишивка, гачок і в'язання","Співаємо разом і слухаємо музику","Танці, спорт, рух і театр"]},
     qrNo:{nl:"Lukt het niet? Typ dit adres in je internetbrowser:",en:"Doesn't work? Type this address in your web browser:",ar:"لم ينجح ذلك؟ اكتب هذا العنوان في متصفح الإنترنت:",tr:"Olmadı mı? Bu adresi internet tarayıcına yaz:",pl:"Nie działa? Wpisz ten adres w przeglądarce:",es:"¿No funciona? Escribe esta dirección en tu navegador:",fr:"Ça ne marche pas ? Tape cette adresse dans ton navigateur :",uk:"Не виходить? Введи цю адресу в браузері:"}
   };
   function tx(k){ return (TX[k]||{})[lang] || (TX[k]||{}).nl || ""; }
@@ -94,7 +104,8 @@
   /* ---------- bouwstenen ---------- */
   const cv = c => `--c:${CATS[c].c}`;
   function legendHTML(){
-    return `<div class="legend">${CATORDER.map(c=>`<div class="lg" style="${cv(c)}">${I(c)}<span>${esc(catName(c))}</span></div>`).join("")}</div>`;
+    const D=TX.catdesc[lang]||TX.catdesc.nl;
+    return `<div class="legend">${CATORDER.map((c,i)=>`<div class="lg" style="${cv(c)}">${I(c)}<span>${esc(catName(c))}<small>${esc(D[i])}</small></span></div>`).join("")}</div>`;
   }
   function cardHTML(a){
     return `<article class="card">
@@ -129,7 +140,7 @@
   function exampleItems(){
     /* drie korte voorbeeldvragen: wat is er binnenkort, kost het geld, waar is het */
     const pick=["geld","plek"].map(ic=>VRAGEN.findIndex(v=>(v.icoon||"")===ic)).filter(i=>i>=0);
-    return [{ic:I("kalender"),txt:t("soon"),act:"soon",col:"#E8403F"}]
+    return [{ic:I("kalender"),txt:t("soon"),act:"soon",col:"#FB3838"}]
       .concat(pick.map((i,n)=>({ic:chipIcon(VRAGEN[i]),txt:field(VRAGEN[i],"vraag"),act:i,col:CHIPCOL[(n+1)%CHIPCOL.length]})));
   }
   function screenHome(){
@@ -151,7 +162,7 @@
         <div class="tiles">${CATORDER.map(c=>`<button class="tile" style="${cv(c)}" data-c="${c}">${I(c)}<span>${esc(catName(c))}</span></button>`).join("")}</div>
         <div class="actions">
           <button class="big" data-go="#activiteiten"><span class="bub">${I("kalender")}</span>${esc(tx("allActs"))}<span class="go">${I("stuur")}</span></button>
-          <button class="big" data-go="#kleuren"><span class="bub" style="background:#6B9B62">${I("kleur")}</span>${esc(t("legend"))}<span class="go">${I("stuur")}</span></button>
+          <button class="big" data-go="#kleuren"><span class="bub" style="background:var(--wine)">${I("kleur")}</span>${esc(t("legend"))}<span class="go">${I("stuur")}</span></button>
         </div>
       </section>
       <section class="qrsec" aria-labelledby="qrh">
@@ -179,12 +190,12 @@
         body+=`<div class="day"><div class="num"><b>${a._d.getDate()}</b><small>${esc(fmt(a._d,{month:"short"}))}</small></div><div class="wd">${esc(fmt(a._d,{weekday:"long"}))}</div></div>`; }
       body+=cardHTML(a);
     });
-    main.innerHTML = `<div class="pad"><h2>${esc(t("activities"))}</h2>${notes()}
+    main.innerHTML = `<div class="pad"><h2>${esc(t("activities"))}</h2><p class="lead">${esc(tx("women"))}</p>${notes()}
       <div class="filters" role="toolbar">
-        <button class="fchip" data-f="" aria-pressed="${!filter}"><span class="dot" style="--c:#E8403F">${I("kalender")}</span>${esc(t("all"))}</button>
+        <button class="fchip" data-f="" aria-pressed="${!filter}"><span class="dot" style="--c:#FB3838">${I("kalender")}</span>${esc(t("all"))}</button>
         ${CATORDER.map(c=>`<button class="fchip" data-f="${c}" aria-pressed="${filter===c}"><span class="dot" style="${cv(c)}">${I(c)}</span>${esc(catName(c))}</button>`).join("")}
       </div>
-      ${filter?`<button class="fchip clear" data-f=""><span class="dot" style="--c:#E8403F"><span class="flip">${I("terug")}</span></span>${esc(({nl:"Alle activiteiten",en:"All activities",ar:"كل الأنشطة",tr:"Tüm etkinlikler",pl:"Wszystkie zajęcia",es:"Todas las actividades",fr:"Toutes les activités",uk:"Усі заходи"})[lang]||"Alle activiteiten")}</button>`:""}
+      ${filter?`<button class="fchip clear" data-f=""><span class="dot" style="--c:#FB3838"><span class="flip">${I("terug")}</span></span>${esc(({nl:"Alle activiteiten",en:"All activities",ar:"كل الأنشطة",tr:"Tüm etkinlikler",pl:"Wszystkie zajęcia",es:"Todas las actividades",fr:"Toutes les activités",uk:"Усі заходи"})[lang]||"Alle activiteiten")}</button>`:""}
       ${list.length?body:`<div class="empty">${esc(t("none"))}</div>`}</div>`;
     main.querySelectorAll(".fchip").forEach(b=>b.onclick=()=>{ filter=b.dataset.f; screenActs(); });
     const on=main.querySelector('.fchip[aria-pressed="true"]'); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
@@ -217,7 +228,7 @@
   function chips(first){
     const wrap=document.createElement("div"); wrap.className="chips";
     if(first){ const l=document.createElement("p"); l.className="exlabel"; l.textContent=tx("examples"); wrap.appendChild(l); }
-    const items=[{ic:I("kalender"),txt:t("soon"),act:"soon",col:"#E8403F"}]
+    const items=[{ic:I("kalender"),txt:t("soon"),act:"soon",col:"#FB3838"}]
       .concat(VRAGEN.map((v,i)=>({ic:chipIcon(v),txt:field(v,"vraag"),act:i,col:CHIPCOL[i%CHIPCOL.length]})));
     wrap.insertAdjacentHTML("beforeend",items.map((it,i)=>`<button class="chip" data-i="${i}"><span class="cic" style="--c:${it.col}">${it.ic}</span>${esc(it.txt)}</button>`).join(""));
     wrap.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ const it=items[+b.dataset.i]; wrap.remove(); me(it.txt); answer(it.act); });
